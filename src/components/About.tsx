@@ -1,78 +1,94 @@
 import { motion } from 'motion/react';
+import { Award, GraduationCap } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
 
 export default function About() {
   return (
-    <section id="about" className="py-32 px-6 bg-transparent relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+    <section id="about" className="py-28 px-6 bg-transparent relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="lg:flex gap-12 xl:gap-20 items-center justify-between"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.75, ease: 'easeOut' }}
+          className="grid lg:grid-cols-12 gap-12 xl:gap-16 items-center"
         >
-          {/* Text Content (80%) */}
-          <div className="lg:w-[80%] order-2 lg:order-1 mt-16 lg:mt-0">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-sans font-bold mb-10 text-white tracking-tight">
-              About <span className="font-serif italic text-gray-500 font-normal">Me</span>
+          {/* Text Content */}
+          <div className="lg:col-span-8 order-2 lg:order-1">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-sans font-bold mb-8 text-white tracking-tight">
+              About <span className="font-serif italic text-gray-400 font-normal">Me</span>
             </h2>
 
-            <div className="space-y-6 text-lg text-gray-400 leading-[1.8] font-light max-w-4xl">
+            <div className="space-y-5 text-base sm:text-lg text-gray-300 leading-[1.75] font-light max-w-3xl">
               <p>
-                I build production-ready systems across full-stack development, cloud infrastructure, and DevOps.
+                I work across both sides of modern software delivery — engineering full-stack web applications and automating the cloud infrastructure that runs them.
               </p>
               <p>
-                With a background in Electronics and Communication Engineering, I approach software as a complete system — from device-level communication to scalable backend architecture and cloud deployment.
+                Day-to-day, I build production software with React.js, Django, FastAPI, PostgreSQL, Redis, and Celery while operating Dockerized Amazon EKS deployments, Jenkins CI/CD pipelines, SonarQube quality gates, and Linux servers.
               </p>
               <p>
-                I have hands-on experience with AWS (EC2, S3, IAM, VPC), Docker, Jenkins CI/CD, Linux, Git, and databases. I've developed AI-based applications, containerized them, and deployed them on AWS infrastructure.
+                Across cloud and platform engineering, I work with modular Terraform, Ansible automation, Helm and ArgoCD GitOps workflows, GitHub Actions, GitLab CI/CD, Prometheus/Grafana and ELK observability, and DevSecOps supply-chain scanning.
               </p>
               <p>
-                In addition, I build full-stack web applications using React and Node.js and actively work on IoT-cloud integrated systems using ESP32-CAM and AWS.
+                I also integrate practical AI workflows into operations and backends, including read-only MCP alert triage and async RAG pipelines.
               </p>
             </div>
 
-            <div className="mt-12 flex gap-4 max-w-sm">
+            <div className="mt-10 grid sm:grid-cols-2 gap-5 max-w-3xl">
               <motion.div
-                whileHover={{ y: -5 }}
-                className="p-6 glass-card rounded-2xl w-full border border-white/5 relative group overflow-hidden"
+                whileHover={{ y: -4 }}
+                className="p-6 glass-card rounded-2xl relative group overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <h3 className="font-semibold text-white mb-2 tracking-wide uppercase text-sm flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
-                  Education Highlight
+                <h3 className="font-semibold text-white mb-2.5 tracking-wider uppercase text-xs flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-indigo-400" />
+                  Education
                 </h3>
-                <p className="text-base text-gray-300 font-medium">{PORTFOLIO_DATA.education[0].degree}</p>
-                <p className="text-sm text-gray-500 mt-2">{PORTFOLIO_DATA.education[0].institution}</p>
+                <p className="text-base text-gray-200 font-medium leading-snug">
+                  {PORTFOLIO_DATA.education[0].degree}
+                </p>
+                <p className="text-sm text-gray-400 mt-1.5">
+                  {PORTFOLIO_DATA.education[0].institution}
+                </p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -4 }}
+                className="p-6 glass-card rounded-2xl relative group overflow-hidden"
+              >
+                <h3 className="font-semibold text-white mb-2.5 tracking-wider uppercase text-xs flex items-center gap-2">
+                  <Award className="w-4 h-4 text-emerald-400" />
+                  Certifications
+                </h3>
+                <ul className="space-y-2">
+                  {PORTFOLIO_DATA.certificates.map((cert) => (
+                    <li key={cert} className="text-sm text-gray-300 leading-snug flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
+                      <span>{cert}</span>
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             </div>
           </div>
 
-          {/* Visual Area (30%) */}
-          <div className="lg:w-[30%] order-1 lg:order-2 relative flex justify-center items-center mt-8 lg:mt-0">
+          {/* Portrait */}
+          <div className="lg:col-span-4 order-1 lg:order-2 relative flex justify-center items-center">
             <motion.div
               whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.5 }}
-              className="w-full max-w-[280px] aspect-[3/4] rounded-[2rem] overflow-hidden glass-card flex items-center justify-center relative group border border-indigo-500/30 shadow-[0_0_30px_rgba(79,70,229,0.2)]"
+              transition={{ duration: 0.45 }}
+              className="w-full max-w-[290px] aspect-[3/4] rounded-[2rem] overflow-hidden glass-card flex items-center justify-center relative group"
             >
-              {/* Image */}
               <img
                 src="/devis.jpeg"
                 alt="Devashish Kumar"
                 className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-
-              {/* Minimal overlay for text readability/blending */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/80 via-transparent to-transparent opacity-60"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/80 via-transparent to-transparent opacity-70" />
             </motion.div>
 
-            {/* Ambient minimalist glows */}
-            <div className="absolute -bottom-10 right-10 w-32 h-32 bg-indigo-600/20 rounded-full blur-[80px] -z-10 animate-pulse"></div>
-            <div className="absolute top-10 -left-10 w-32 h-32 bg-purple-600/10 rounded-full blur-[80px] -z-10 animate-pulse delay-1000"></div>
+            <div className="absolute -bottom-8 right-6 w-32 h-32 bg-indigo-500/15 rounded-full blur-[75px] -z-10" />
           </div>
         </motion.div>
       </div>

@@ -18,10 +18,11 @@ body {
 
 html {
   scroll-behavior: smooth;
-  background-color: transparent;
+  background-color: #030303;
+  color-scheme: dark;
 }
 
-/* Premium Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -31,30 +32,40 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #2b2b33;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #444452;
 }
 
-/* Glassmorphism Utilities */
+/* Refined Smoked Glassmorphism */
 .glass-nav {
-  background: rgba(3, 3, 3, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(6, 6, 10, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px -15px rgba(0, 0, 0, 0.75);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(136, 40, 165, 0.341);
-  /* Violet border */
-  box-shadow: 0 0 50px rgba(208, 92, 246, 0.116), 0 4px 30px rgba(0, 0, 0, 0.5);
-  /* Violet glow + depth shadow */
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(10, 10, 15, 0.68) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -20px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px -18px rgba(0, 0, 0, 0.85),
+    0 0 36px -12px rgba(129, 140, 248, 0.22);
 }
 
 /* Buttons */
@@ -63,41 +74,30 @@ html {
 }
 
 .pill-button-primary {
-  @apply bg-white text-black hover:bg-gray-200 hover:scale-105 active:scale-95;
-  transition: all 0.3s ease;
+  @apply bg-white text-black hover:bg-gray-100 hover:scale-[1.03] active:scale-95;
 }
 
 .pill-button-primary:hover {
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.28);
 }
 
 .pill-button-secondary {
-  @apply bg-transparent text-white border border-white/20 hover:bg-white/5 hover:border-white/40 hover:scale-105 active:scale-95;
-  transition: all 0.3s ease;
+  @apply bg-white/[0.04] text-white border border-white/15 hover:bg-white/10 hover:border-white/35 hover:scale-[1.03] active:scale-95 backdrop-blur-md;
 }
 
 .pill-button-secondary:hover {
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
 }
 
 .badge {
-  @apply px-4 py-1.5 rounded-full text-xs tracking-widest uppercase font-semibold bg-white/5 border border-white/10 backdrop-blur-md text-gray-300;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.02);
+  @apply px-4 py-1.5 rounded-full text-xs tracking-widest uppercase font-medium bg-white/[0.06] border border-white/15 backdrop-blur-md text-gray-200;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* Custom Text Gradients */
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #a3a3a3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-accent {
-  background: linear-gradient(135deg, #f0f0f0 0%, #555555 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes shimmer {
+  100% {
+    transform: translateX(300%);
+  }
 }
 
 /* Custom Scrollbars for horizontal lists */
@@ -107,9 +107,7 @@ html {
 
 .hide-scrollbar {
   -ms-overflow-style: none;
-  /* IE and Edge */
   scrollbar-width: none;
-  /* Firefox */
 }
 
 .subtle-scrollbar::-webkit-scrollbar {
@@ -121,10 +119,16 @@ html {
 }
 
 .subtle-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 4px;
 }
 
 .subtle-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,93 +1,122 @@
 export const PORTFOLIO_DATA = {
   name: "Devashish Kumar",
-  role: "Cloud & DevOps Engineer",
+  role: "Cloud, DevOps & Full-Stack Engineer",
   email: "devashishufraul@gmail.com",
   phone: "+91 6200280508",
   github: "https://github.com/devashish113",
   linkedin: "https://www.linkedin.com/in/devashish-kumar-155663255/",
-  summary: "Aspiring Cloud & DevOps Engineer with hands-on experience in AWS, Docker, Jenkins, Kubernetes, and Linux. Built CI/CD pipelines, containerized applications, and automation projects using AI-assisted rapid development workflows. Skilled in Python, web development, and AI/ML-based projects with strong foundations in DSA and system fundamentals.",
+  resumePath: "/Devashish_Kumar_Resume.pdf",
+  summary:
+    "Cloud, DevOps & Full-Stack Engineer operating production client applications on AWS (Amazon EKS, Aurora, EC2, S3) and Linux servers using Docker, Kubernetes, and Jenkins CI/CD while building full-stack web platforms with React.js, Django, FastAPI, PostgreSQL, Redis, and Celery.",
   education: [
     {
       degree: "B.Tech in Electronics and Communication Engineering",
       institution: "GIET University, Gunupur",
-      period: "2022 - 2026",
-    },
-    {
-      degree: "Higher Secondary School Certificate (70%)",
-      institution: "Vidya Bhawan Balika Vidyapeeth, Lakhisarai",
-      period: "2021",
     },
   ],
   projects: [
     {
-      title: "CareerPrep AI – ATS Resume Optimizer",
-      description: "Developed a full-stack AI platform that converts resumes into ATS-optimized formats and provides real-time AI mock interview simulation.",
+      title: "GitOps Platform & MCP Incident Triage on AWS EKS",
+      category: "Platform & AIOps",
+      description:
+        "Production-style AWS EKS platform provisioned with modular Terraform and Ansible, reconciled via ArgoCD GitOps, and paired with a read-only Python MCP agent that triages Prometheus alerts.",
       details: [
-        "Built interactive SPA frontend using React.js, Tailwind CSS, GSAP, and Framer Motion with real-time audio capture using Web Speech API.",
-        "Designed high-performance backend using FastAPI with async REST APIs for resume analysis and interview response generation.",
-        "Integrated LLM APIs using Groq SDK and NLP processing using spaCy for keyword extraction and job-description matching.",
-        "Implemented secure file processing system for dynamic PDF/DOCX generation using in-memory storage.",
-        "Containerized frontend and backend using Docker & Docker Compose with Nginx reverse proxy.",
-        "Deployed production-ready infrastructure on AWS EC2 with Elastic IP, Security Groups, and custom swap memory.",
-        "Optimized Docker images using multi-stage builds and .dockerignore to reduce build size and improve performance."
+        "Provisioned an AWS VPC (public/private subnets, IGW, NAT Gateway, ALB) and Amazon EKS cluster using modular Terraform with S3/DynamoDB remote state locking and isolated dev/prod workspaces.",
+        "Configured the bastion and self-hosted CI runner using Ansible roles, Jinja2 templates, and systemd hardening.",
+        "Built a GitHub Actions pipeline running unit tests, Checkov IaC checks, and Trivy scans before pushing multi-stage Docker images to ECR and bumping Helm chart tags for ArgoCD sync.",
+        "Deployed Prometheus, Alertmanager, Grafana, and Fluent Bit via Helm, plus a FastAPI webhook backed by a read-only Python MCP server (get_pod_logs, get_k8s_events, query_promql) that redacts secrets and posts Slack RCA summaries under a strict tool-call budget.",
       ],
-      tags: ["React.js", "FastAPI", "Docker", "AWS EC2", "NLP", "Groq API"],
-      link: "http://13.205.182.228/",
-      github: "https://github.com/devashish113/ats_and_mock_interview"
+      tags: ["Terraform", "Ansible", "AWS EKS", "Helm", "ArgoCD", "GitHub Actions", "Prometheus", "Grafana", "FastAPI", "MCP"],
+      github: "https://github.com/devashish113",
     },
     {
-      title: "AI-Assisted Hiring System",
-      description: "Developed and deployed an AI-based Hiring System with resume parsing and candidate ranking.",
+      title: "DevSecOps Pipeline & Async RAG Service on GCP",
+      category: "DevSecOps & AI",
+      description:
+        "Containerized FastAPI and Celery/Redis RAG backend deployed to GCP Cloud Run through a shift-left GitLab CI/CD supply-chain pipeline with automated AI merge-request security reviews.",
       details: [
-        "Built using Python, Flask and LLM API",
-        "Dockerized and hosted on an AWS EC2 instance",
-        "Configured Jenkins CI/CD pipeline for automated delivery"
+        "Built an async document indexing and RAG query service using FastAPI, Celery, Redis, and PostgreSQL (pgvector), deployed on GCP Cloud Run with Terraform-managed Artifact Registry and keyless OIDC Workload Identity.",
+        "Configured a multi-stage GitLab CI/CD pipeline executing pytest, Bandit SAST, Checkov IaC validation, Trivy image scans, Syft SBOM generation, and Cosign image signing.",
+        "Added an automated merge-request review job in GitLab CI that passes Terraform/Dockerfile diffs and Checkov findings to an LLM to flag misconfigurations and overly broad IAM rules directly on MRs.",
+        "Configured Cloud Run canary revisions with a 10% traffic split and automated HTTP smoke checks before full promotion or rollback.",
       ],
-      tags: ["Python", "Flask", "LLM API", "Docker", "AWS EC2", "Jenkins"],
+      tags: ["GitLab CI/CD", "GCP Cloud Run", "Terraform", "Docker", "Bandit", "Checkov", "Trivy", "Syft", "Cosign", "FastAPI", "Celery", "Redis"],
+      github: "https://github.com/devashish113",
     },
     {
-      title: "IEEE Report Generator",
-      description: "AI tool that converts raw reports into proper IEEE-format papers automatically.",
+      title: "Ansible Fleet Hardening, ELK Observability & AWS FinOps Engine",
+      category: "Automation & SRE",
+      description:
+        "Multi-node Ubuntu server automation and centralized ELK logging pipeline paired with a Python/boto3 FinOps scanner that surfaces idle AWS resources and estimated cost savings.",
       details: [
-        "Implemented section parsing, academic rewriting, and reference formatting",
-        "Deployed on AWS EC2 with Docker and Jenkins CI/CD"
+        "Wrote modular Ansible playbooks, roles, Jinja2 templates, and Vault-encrypted variables to harden Ubuntu servers (SSH, UFW firewall, fail2ban, systemd) and schedule Bash health and backup jobs.",
+        "Deployed a centralized ELK stack (Elasticsearch, Logstash, Kibana) with Ansible-managed Filebeat shippers and Grok filters to aggregate Nginx, auth, and system logs into security and 5xx error dashboards.",
+        "Built a Python and boto3 FinOps scanner in dry-run mode to detect unattached EBS volumes, idle EC2/RDS instances, unassociated Elastic IPs, and stale snapshots.",
+        "Indexed daily waste reports into Elasticsearch to visualize savings opportunities in Kibana and post Slack cleanup summaries.",
       ],
-      tags: ["FastAPI", "LLM APIs", "AWS EC2", "Docker", "Jenkins"],
+      tags: ["Ansible", "Ubuntu Linux", "Bash", "ELK Stack", "Filebeat", "Python", "boto3", "AWS EC2/EBS/RDS"],
+      github: "https://github.com/devashish113",
     },
     {
-      title: "AI-Based Surveillance System",
-      description: "Real-time AI-based surveillance system to detect theft and anomalous activities.",
+      title: "Company CRM & Operations Platform (In Production)",
+      category: "Full-Stack & CI/CD",
+      description:
+        "End-to-end production CRM built and operated for internal business workflows, combining a React.js interface with a Django REST API, PostgreSQL, Docker, and Jenkins CI/CD on AWS.",
       details: [
-        "Used YOLO for person/object detection and MediaPipe for pose analysis",
-        "Integrated face recognition and OpenCV-based alert logic",
-        "Containerized and deployed using Docker with CI/CD workflow"
+        "Engineered full-stack lead tracking, client management, and operational reporting modules using React.js and Django REST Framework backed by PostgreSQL.",
+        "Containerized frontend and backend services with Docker and automated testing, SonarQube quality gates, and deployment to AWS via Jenkins CI/CD.",
+        "Own ongoing full-stack feature delivery, database migrations, bug fixes, and production support.",
       ],
-      tags: ["Python", "OpenCV", "YOLO", "MediaPipe", "Docker", "Jenkins"],
-    }
+      tags: ["React.js", "Django", "Django REST Framework", "PostgreSQL", "Docker", "AWS", "Jenkins"],
+    },
   ],
   skills: {
-    "Devops": ["Git and GitHub", "Linux", "Jenkins", "GitHub Actions", "Docker", "Basic Kubernetes"],
-    "Cloud (AWS)": ["EC2", "IAM", "S3", "VPC", "Amplify", "ECS", "EKS"],
-    "Programming": ["Python", "Data Structures & Algorithms"],
-    "Databases": ["MySQL", "MongoDB"],
-    "Fundamentals": ["Networking (TCP/IP, HTTP, DNS)", "AI/ML Fundamentals"],
-    "Web Development": ["React Js", "Mongo DB", "Node Js", "Flask"]
+    "Cloud Platforms (AWS & GCP)": [
+      "AWS VPC", "EC2", "Amazon EKS", "ECR", "IAM", "S3", "EBS", "RDS", "Aurora", "DynamoDB", "ALB", "Lambda", "API Gateway", "SNS / SES", "GCP Cloud Run", "Artifact Registry", "GKE Basics",
+    ],
+    "IaC & Config Management": [
+      "Terraform", "HCL & Modules", "Remote State & Workspaces", "Ansible", "Playbooks & Roles", "Jinja2 Templates", "Ansible Vault",
+    ],
+    "Containers & Orchestration": [
+      "Docker", "Multi-stage Builds", "BuildKit", "Docker Compose", "Kubernetes", "Amazon EKS", "Helm Charts",
+    ],
+    "CI/CD, GitOps & DevSecOps": [
+      "Jenkins", "GitHub Actions", "GitLab CI/CD", "ArgoCD", "SonarQube", "Trivy", "Checkov", "Bandit", "Syft SBOM", "Cosign", "Git & GitHub",
+    ],
+    "Observability & Linux": [
+      "Prometheus", "Alertmanager", "Grafana", "ELK Stack", "Filebeat", "Fluent Bit", "Ubuntu / Linux", "Bash Scripting", "Systemd & Cron", "UFW & fail2ban",
+    ],
+    "Full-Stack, Databases & AI": [
+      "Python", "Django", "Django REST Framework", "FastAPI", "React.js", "TypeScript / JavaScript", "PostgreSQL (pgvector)", "Redis", "Celery", "MySQL", "MongoDB", "boto3", "Model Context Protocol (MCP)", "RAG Workflows",
+    ],
   },
   experience: [
     {
-      role: "DevOps Engineering Intern",
-      company: "GIET UNIVERSITY",
-      period: "1 Month",
-      description: "Gained hands-on experience with DevOps practices and tools."
+      role: "DevOps & Full-Stack Engineer",
+      company: "Dreamwave Innovation — Bhubaneswar",
+      label: "Current Role",
+      highlights: [
+        "Deploy and operate production client applications on AWS using Docker (multi-stage builds, BuildKit, Compose) and Amazon EKS.",
+        "Own end-to-end Jenkins CI/CD pipelines from developer push through DB migrations, SonarQube quality gates, unit tests, registry push, and live Kubernetes rollout.",
+        "Build and maintain full-stack production software including a multi-tenant School Management LMS and internal Company CRM using React.js, Django REST Framework, PostgreSQL, Redis, and Celery.",
+        "Serve as client technical point of contact during deployments, debugging production issues across containers, Kubernetes, and Linux servers.",
+      ],
+      stack: ["AWS", "Amazon EKS", "Docker", "Jenkins", "SonarQube", "React.js", "Django", "PostgreSQL", "Redis", "Celery", "Linux"],
     },
     {
-      role: "Front-end Development Intern",
-      company: "Cognifyz Technologies",
-      period: "1 Month",
-      description: "Worked on front-end web development projects."
-    }
+      role: "DevOps Engineering Intern",
+      company: "GIET University — Gunupur",
+      label: "Internship",
+      highlights: [
+        "Configured Jenkins CI/CD pipelines for automated build and deployment of internal applications, reducing manual release effort by ~60%.",
+        "Dockerized development and staging environments across 3 project teams, eliminating environment drift between local and server setups.",
+        "Administered Ubuntu Linux servers using CLI tools and shell scripts for permissions, cron jobs, and host health monitoring.",
+      ],
+      stack: ["Jenkins", "Docker", "Ubuntu Linux", "Shell Scripting", "Git"],
+    },
   ],
   certificates: [
-    "OCI AI Foundations – Oracle Certified AI Foundations Associate (2025)"
-  ]
+    "Introduction to Model Context Protocol — Anthropic",
+    "Oracle Certified AI Foundations Associate (OCI AI Foundations) — Oracle",
+  ],
 };
