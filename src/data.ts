@@ -58,6 +58,20 @@ export const PORTFOLIO_DATA = {
       github: "https://github.com/devashish113",
     },
     {
+      title: "Serverless RAG Pipeline with Amazon Bedrock & S3",
+      category: "Serverless AI & AWS",
+      description:
+        "Zero-ETL, serverless Retrieval-Augmented Generation architecture built with Amazon Bedrock Knowledge Bases and Amazon S3, delivering grounded answers with traceable source citations.",
+      details: [
+        "Configured Amazon S3 as the single document source of truth (PDF, DOCX, TXT, CSV, Markdown) with an auto-provisioned least-privilege IAM service role for Bedrock ingestion.",
+        "Built a managed ingestion and chunking workflow using Amazon Titan Text Embeddings V2 paired with a serverless vector store (Amazon S3 Vectors / OpenSearch Serverless) without custom ETL scripts.",
+        "Integrated Claude and Amazon Nova foundation models for Retrieve & Generate queries, enforcing grounded responses backed by expandable S3 chunk citations.",
+        "Designed for rapid validation in the AWS Console with a clean Knowledge Base ID boundary ready to wire into production REST APIs.",
+      ],
+      tags: ["Amazon Bedrock", "Knowledge Bases", "Amazon S3", "Titan Embeddings V2", "S3 Vectors", "OpenSearch Serverless", "AWS IAM"],
+      github: "https://github.com/devashish113",
+    },
+    {
       title: "Company CRM & Operations Platform (In Production)",
       category: "Full-Stack & CI/CD",
       description:
