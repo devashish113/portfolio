@@ -1,0 +1,64 @@
+# Devashish Kumar — Cloud, DevOps & Full-Stack Engineer
+
+> Production-focused Cloud, DevOps & Full-Stack Engineer operating AWS (Amazon EKS, Aurora, EC2, S3) and Linux workloads with Docker, Kubernetes, and Jenkins CI/CD, while building full-stack platforms using React.js, Django, FastAPI, PostgreSQL, Redis, and Celery. Hands-on with Terraform, Ansible, Helm, ArgoCD, GitHub Actions, GitLab CI/CD, Prometheus/Grafana, ELK Stack, GCP Cloud Run, Amazon Bedrock, and Model Context Protocol (MCP).
+
+## Contact & Links
+- Portfolio: https://devashiah.netlify.app/
+- Resume (PDF): https://devashiah.netlify.app/Devashish_Kumar_Resume.pdf
+- GitHub: https://github.com/devashish113
+- LinkedIn: https://www.linkedin.com/in/devashish-kumar-155663255/
+- Email: devashishufraul@gmail.com
+- Phone: +91 6200280508
+- Location: Bhubaneswar, Odisha, India
+
+## Experience
+
+### DevOps & Full-Stack Engineer — Dreamwave Innovation (Bhubaneswar, India | Current Role)
+- Deploy and operate production client applications on AWS using Docker (multi-stage builds, BuildKit, Docker Compose) and Amazon EKS.
+- Own end-to-end Jenkins CI/CD pipelines from developer push through database migrations, SonarQube static analysis quality gates, unit tests, registry push, and live Kubernetes rollout.
+- Build and maintain full-stack production software including a multi-tenant School Management LMS and internal Company CRM using React.js, Django REST Framework, PostgreSQL, Redis, and Celery.
+- Serve as client technical point of contact during deployments, debugging production issues across containers, Kubernetes, and Linux servers.
+
+### DevOps Engineering Intern — GIET University (Gunupur, India | Internship)
+- Configured Jenkins CI/CD pipelines for automated build and deployment of internal applications, reducing manual release effort by ~60%.
+- Dockerized development and staging environments across 3 project teams, eliminating environment drift between local and server setups.
+- Administered Ubuntu Linux servers using CLI tools and shell scripts for permissions, cron jobs, and host health monitoring.
+
+## Selected Projects
+
+1. **GitOps Platform & MCP Incident Triage on AWS EKS**
+   - Stack: Terraform, Ansible, AWS (VPC, EKS, ECR, ALB, S3, DynamoDB), Helm, ArgoCD, GitHub Actions, Checkov, Trivy, Prometheus, Alertmanager, Grafana, Fluent Bit, FastAPI, Python, MCP
+   - Modular Terraform VPC/EKS provisioning with S3/DynamoDB remote state locking and dev/prod workspaces; Ansible roles and Jinja2 templates for bastion and CI runner setup.
+   - GitHub Actions CI + Checkov/Trivy scans + multi-stage Docker push to ECR + Helm tag bump for ArgoCD GitOps sync.
+   - Read-only Python MCP server (`get_pod_logs`, `get_k8s_events`, `query_promql`) triggered by Alertmanager webhook via FastAPI to redact secrets and post Slack RCA summaries under a fixed tool-call budget.
+
+2. **DevSecOps Pipeline & Async RAG Service on GCP**
+   - Stack: GitLab CI/CD, GCP (Cloud Run, Artifact Registry, OIDC Workload Identity), Terraform, Docker, Bandit, Checkov, Trivy, Syft SBOM, Cosign, FastAPI, Celery, Redis, PostgreSQL (pgvector)
+   - Multi-stage GitLab CI/CD supply-chain pipeline with automated LLM merge-request review of Terraform/Dockerfile diffs and Checkov findings.
+   - Cloud Run canary revisions with 10% traffic split and automated HTTP smoke checks before full promotion or rollback.
+
+3. **Ansible Fleet Hardening, ELK Observability & AWS FinOps Engine**
+   - Stack: Ansible (roles, Jinja2, Vault), Ubuntu Linux, Bash, UFW, fail2ban, Elasticsearch, Logstash, Kibana, Filebeat, Python, boto3, AWS (EC2, EBS, RDS)
+   - Automated CIS-style server hardening and Bash backup/health jobs; centralized ELK log aggregation with Grok filters.
+   - Dry-run Python/boto3 FinOps scanner identifying unattached EBS volumes, idle EC2/RDS instances, unassociated Elastic IPs, and stale snapshots, indexed into Kibana with Slack summaries.
+
+4. **Serverless RAG Pipeline with Amazon Bedrock & S3**
+   - Stack: Amazon Bedrock, Knowledge Bases, Amazon S3, Titan Text Embeddings V2, S3 Vectors, OpenSearch Serverless, AWS IAM
+   - Zero-ETL serverless RAG architecture with least-privilege auto-provisioned IAM role, managed chunking, vector indexing, and grounded Claude/Amazon Nova answers with expandable S3 citations.
+
+5. **Company CRM & Operations Platform (In Production)**
+   - Stack: React.js, Django, Django REST Framework, PostgreSQL, Docker, AWS, Jenkins CI/CD
+   - Production internal CRM for lead tracking, client management, and reporting, deployed via Jenkins CI/CD with SonarQube quality gates.
+
+## Technical Skills
+- **Cloud Platforms:** AWS (VPC, EC2, EKS, ECR, IAM, S3, EBS, RDS, Aurora, DynamoDB, ALB, Lambda, API Gateway, SNS/SES, Bedrock), GCP (Cloud Run, Artifact Registry, GKE Basics)
+- **IaC & Config Management:** Terraform (HCL, modules, remote state, workspaces), Ansible (playbooks, roles, Jinja2 templates, Vault)
+- **Containers & Orchestration:** Docker (multi-stage builds, BuildKit, Docker Compose), Kubernetes, Amazon EKS, Helm Charts
+- **CI/CD, GitOps & DevSecOps:** Jenkins, GitHub Actions, GitLab CI/CD, ArgoCD, SonarQube, Trivy, Checkov, Bandit, Syft SBOM, Cosign, Git & GitHub
+- **Observability & Linux:** Prometheus, Alertmanager, Grafana, ELK Stack (Elasticsearch, Logstash, Kibana, Filebeat), Fluent Bit, Ubuntu/Linux, Bash Scripting, Systemd & Cron, UFW & fail2ban
+- **Full-Stack, Databases & AI:** Python, boto3, Django, Django REST Framework, FastAPI, React.js, TypeScript/JavaScript, PostgreSQL (pgvector), Redis, Celery, MySQL, MongoDB, Model Context Protocol (MCP), RAG Workflows
+
+## Education & Certifications
+- B.Tech in Electronics and Communication Engineering — GIET University, Gunupur
+- Introduction to Model Context Protocol — Anthropic
+- Oracle Certified AI Foundations Associate (OCI AI Foundations) — Oracle
